@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AssociationController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ChatbotController;
@@ -84,11 +85,13 @@ Route::middleware(['auth', 'role:ofw'])->prefix('ofw')->name('ofw.')->group(func
 });
 
 Route::middleware(['auth', 'role:association'])->prefix('association')->name('association.')->group(function () {
-    Route::view('/dashboard', 'dashboard.association.dashboard')->name('dashboard');
-    Route::view('/accepted-requests', 'dashboard.association.accepted-requests')->name('accepted-requests');
-    Route::view('/profile', 'dashboard.association.profile')->name('profile');
-    Route::view('/registration-form', 'dashboard.association.registration-form')->name('registration-form');
-    Route::view('/submitted-requests', 'dashboard.association.submitted-requests')->name('submitted-requests');
+    Route::get('/dashboard', [AssociationController::class, 'dashboard'])->name('dashboard');
+    Route::get('/accepted-requests', [AssociationController::class, 'acceptedRequests'])->name('accepted-requests');
+    Route::get('/profile', [AssociationController::class, 'profile'])->name('profile');
+    Route::post('/profile', [AssociationController::class, 'updateProfile'])->name('profile.update');
+    Route::get('/registration-form', [AssociationController::class, 'registrationForm'])->name('registration-form');
+    Route::post('/registration-form', [AssociationController::class, 'submitRegistration'])->name('registration.submit');
+    Route::get('/submitted-requests', [AssociationController::class, 'submittedRequests'])->name('submitted-requests');
 });
 
 // Employer routes (protected)

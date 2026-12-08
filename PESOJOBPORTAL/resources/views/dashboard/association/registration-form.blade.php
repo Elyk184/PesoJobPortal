@@ -2,19 +2,12 @@
 
 @section('title', 'Association | Registration Form')
 
-@section('dashboard-mobile-brand')
-    <div class="dashboard-mobile-brand">
-        <img src="{{ asset('images/logo.png') }}" alt="PESO Logo">
-        <span>Association Portal</span>
-    </div>
-@endsection
-
-@section('dashboard-sidebar')
-    @include('dashboard.partials.association-nav')
-@endsection
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/workers-association-form.css') }}">
+@endpush
 
 @section('content')
-    <section aria-label="Worker's Association Registration Form">
+    <section class="wa-registration" aria-label="Worker's Association Registration Form">
         <div class="dashboard-topbar">
             <div>
                 <div class="dashboard-topbar-title">Application for Registration</div>
@@ -39,8 +32,6 @@
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
         @endif
-
-        <link rel="stylesheet" href="{{ asset('css/workers-association-form.css') }}">
 
         <div class="dashboard-section-card p-4 mb-4">
             <div class="page-wrapper">

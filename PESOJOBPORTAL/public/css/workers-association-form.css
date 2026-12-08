@@ -1,0 +1,622 @@
+.wa-registration {
+    --wa-ink: #203246;
+    --wa-muted: #667789;
+    --wa-border: #d7e0e8;
+    --wa-border-strong: #b8c5d1;
+    --wa-surface: #fff;
+    --wa-wash: #f5f8fa;
+    --wa-red: #b42335;
+    --wa-red-dark: #8e1928;
+    color: var(--wa-ink);
+}
+
+.wa-registration .dashboard-topbar {
+    margin-bottom: 16px;
+}
+
+.wa-registration .dashboard-topbar-title {
+    color: #17324d;
+}
+
+.wa-registration .dashboard-section-card {
+    border: 1px solid var(--wa-border);
+    border-radius: 8px;
+    background: var(--wa-surface);
+    box-shadow: 0 8px 24px rgba(24, 45, 65, 0.06);
+}
+
+.wa-registration .page-wrapper {
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    color: var(--wa-ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+.wa-registration .form-page {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.wa-registration .form-header {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(250px, 2fr) minmax(130px, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 18px 20px;
+    border: 1px solid var(--wa-border);
+    border-top: 4px solid var(--wa-red);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.wa-registration .header-logo,
+.wa-registration .header-text,
+.wa-registration .form-code {
+    min-width: 0;
+    text-align: center;
+}
+
+.wa-registration .logo-img {
+    display: block;
+    width: min(100%, 112px);
+    height: 72px;
+    margin: 0 auto 8px;
+    object-fit: contain;
+}
+
+.wa-registration .blr-form-no,
+.wa-registration .form-code {
+    color: var(--wa-muted);
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.wa-registration .header-text p {
+    margin: 0;
+    line-height: 1.45;
+}
+
+.wa-registration .republic-text {
+    color: var(--wa-muted);
+    font-size: 12px;
+}
+
+.wa-registration .dept-text {
+    margin: 3px 0 !important;
+    color: #17324d;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.wa-registration .regional-text {
+    color: var(--wa-muted);
+    font-size: 12px;
+}
+
+.wa-registration .form-title {
+    padding: 16px 18px;
+    border: 1px solid var(--wa-border);
+    border-radius: 6px;
+    background: var(--wa-wash);
+    text-align: center;
+}
+
+.wa-registration .form-title h1 {
+    margin: 0;
+    color: #17324d;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.wa-registration .title-abbr {
+    color: var(--wa-red);
+}
+
+.wa-registration .part-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border-left: 4px solid var(--wa-red);
+    background: #eef3f6;
+}
+
+.wa-registration .part-heading {
+    color: #243d55;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.wa-registration .date-accomplished-box,
+.wa-registration .date-received-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    color: var(--wa-muted);
+    font-size: 12px;
+}
+
+.wa-registration .date-accomplished-box input,
+.wa-registration .date-received-box input {
+    width: 145px;
+}
+
+.wa-registration .part-note {
+    margin-top: -10px;
+    padding: 10px 12px;
+    border: 1px solid #e8edf1;
+    border-radius: 4px;
+    color: var(--wa-muted);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.wa-registration .row-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.wa-registration .row-group.two-col {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+}
+
+.wa-registration .row-group.two-col-equal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.wa-registration .row-group.places-members {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 0.58fr);
+}
+
+.wa-registration .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.wa-registration .field-group > label,
+.wa-registration .gender-field > label {
+    margin: 0;
+    color: #32485d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.wa-registration .field-group em,
+.wa-registration .occupation-label em {
+    color: var(--wa-muted);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.wa-registration input:not([type="checkbox"]):not([type="file"]),
+.wa-registration textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--wa-border-strong);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--wa-ink);
+    font: inherit;
+    line-height: 1.4;
+}
+
+.wa-registration textarea {
+    min-height: 112px;
+    resize: vertical;
+}
+
+.wa-registration input:focus,
+.wa-registration textarea:focus {
+    outline: 3px solid rgba(45, 101, 177, 0.16);
+    border-color: #477eb4;
+}
+
+.wa-registration input[readonly] {
+    background: var(--wa-wash) !important;
+    color: #53677a;
+}
+
+.wa-registration .contact-fields {
+    display: grid;
+    gap: 8px;
+}
+
+.wa-registration .contact-row {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+
+.wa-registration .contact-row > span {
+    color: var(--wa-muted);
+    font-size: 12px;
+}
+
+.wa-registration .name-subfields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(68px, 0.45fr) minmax(0, 1fr);
+    gap: 8px;
+}
+
+.wa-registration .name-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.wa-registration .sub-label {
+    color: var(--wa-muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+.wa-registration .gender-field {
+    width: min(100%, 360px);
+}
+
+.wa-registration .members-table {
+    display: grid;
+    gap: 7px;
+    padding: 10px;
+    border: 1px solid var(--wa-border);
+    border-radius: 5px;
+    background: var(--wa-wash);
+}
+
+.wa-registration .members-row {
+    display: grid;
+    grid-template-columns: minmax(70px, 1fr) minmax(90px, 130px);
+    align-items: center;
+    gap: 10px;
+}
+
+.wa-registration .members-row span {
+    color: #40566b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.wa-registration .members-total {
+    padding-top: 7px;
+    border-top: 1px solid var(--wa-border);
+}
+
+.wa-registration .members-total span {
+    color: #17324d;
+    font-weight: 800;
+}
+
+.wa-registration .occupation-section,
+.wa-registration .attestation-section,
+.wa-registration .requirements-section,
+.wa-registration .action-section {
+    padding: 16px;
+    border: 1px solid var(--wa-border);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.wa-registration .occupation-label {
+    margin: 0 0 12px;
+    color: #243d55;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.wa-registration .occupation-group {
+    padding: 10px 0;
+    border-top: 1px solid #edf1f4;
+}
+
+.wa-registration .checkbox-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    color: #3e5265;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.wa-registration input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0 2px 0 0;
+    accent-color: var(--wa-red);
+    flex: 0 0 auto;
+}
+
+.wa-registration .inline-text,
+.wa-registration .inline-text-long {
+    width: min(100%, 230px) !important;
+    min-height: 34px !important;
+}
+
+.wa-registration .attest-text {
+    margin: 0 0 14px;
+    color: #32485d;
+    font-weight: 700;
+}
+
+.wa-registration .signature-block {
+    display: flex;
+    justify-content: flex-end;
+    margin: 16px 0 24px;
+}
+
+.wa-registration .signature-line-group {
+    width: min(100%, 320px);
+    text-align: center;
+}
+
+.wa-registration .sig-line {
+    height: 28px;
+    border-bottom: 1px solid #5b6d7e;
+}
+
+.wa-registration .sig-label,
+.wa-registration .sig-sublabel {
+    margin: 5px 0 0;
+    color: #40566b;
+    font-size: 12px;
+}
+
+.wa-registration .notary-block {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border: 1px dashed var(--wa-border-strong);
+    background: #fbfcfd;
+}
+
+.wa-registration .notary-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: #4a5e70;
+    font-size: 12px;
+}
+
+.wa-registration .notary-row input {
+    flex: 1 1 120px;
+}
+
+.wa-registration .notary-public-label {
+    margin: 12px 0 18px;
+    color: #33495e;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.wa-registration .doc-fields {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.wa-registration .doc-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    color: var(--wa-muted);
+    font-size: 11px;
+}
+
+.wa-registration .action-section > p {
+    margin-bottom: 8px;
+    color: #32485d;
+}
+
+.wa-registration .submit-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.wa-registration .submit-btn {
+    min-height: 44px;
+    padding: 10px 24px;
+    border: 1px solid var(--wa-red-dark);
+    border-radius: 5px;
+    background: var(--wa-red);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.wa-registration .submit-btn:hover {
+    background: var(--wa-red-dark);
+    transform: translateY(-1px);
+}
+
+.wa-registration .requirements-section {
+    display: grid;
+    gap: 10px;
+}
+
+.wa-registration .requirements-section > p {
+    margin: 0;
+    color: #243d55;
+}
+
+.wa-registration .checklist-item {
+    display: grid;
+    grid-template-columns: 30px minmax(180px, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid #edf1f4;
+    color: #40566b;
+    font-size: 12px;
+}
+
+.wa-registration .checklist-item input[type="file"] {
+    width: 100%;
+    min-width: 0;
+    color: var(--wa-muted);
+    font-size: 12px;
+}
+
+.wa-registration .checkbox-bracket {
+    color: var(--wa-red);
+    font-weight: 800;
+    text-align: center;
+}
+
+.wa-registration .alert {
+    border-radius: 6px;
+}
+
+@media (max-width: 800px) {
+    .wa-registration .dashboard-section-card {
+        padding: 14px !important;
+    }
+
+    .wa-registration .form-header {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .wa-registration .form-code {
+        grid-column: 1 / -1;
+    }
+
+    .wa-registration .row-group.two-col,
+    .wa-registration .row-group.two-col-equal,
+    .wa-registration .row-group.places-members {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wa-registration .part-label {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .wa-registration .doc-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wa-registration .checklist-item {
+        grid-template-columns: 24px minmax(0, 1fr);
+    }
+
+    .wa-registration .checklist-item input[type="file"] {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 520px) {
+    .wa-registration .dashboard-section-card {
+        padding: 10px !important;
+    }
+
+    .wa-registration .page-wrapper {
+        font-size: 13px;
+    }
+
+    .wa-registration .form-title h1 {
+        font-size: 18px;
+    }
+
+    .wa-registration .form-header {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wa-registration .header-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .wa-registration .logo-img {
+        width: 76px;
+        height: 56px;
+        margin: 0;
+    }
+
+    .wa-registration .date-accomplished-box,
+    .wa-registration .date-received-box {
+        align-items: flex-start;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .wa-registration .date-accomplished-box input,
+    .wa-registration .date-received-box input {
+        width: 100%;
+    }
+
+    .wa-registration .contact-row {
+        grid-template-columns: 72px minmax(0, 1fr);
+    }
+
+    .wa-registration .name-subfields {
+        grid-template-columns: minmax(0, 1fr) 68px minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .wa-registration .occupation-section,
+    .wa-registration .attestation-section,
+    .wa-registration .requirements-section,
+    .wa-registration .action-section {
+        padding: 12px;
+    }
+
+    .wa-registration .notary-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .wa-registration .notary-row input {
+        flex: auto;
+        width: 100%;
+    }
+
+    .wa-registration .doc-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media print {
+    .wa-registration .dashboard-topbar,
+    .wa-registration .submit-wrapper,
+    .wa-registration .action-section .btn {
+        display: none !important;
+    }
+
+    .wa-registration .dashboard-section-card,
+    .wa-registration .form-header,
+    .wa-registration .form-title,
+    .wa-registration .occupation-section,
+    .wa-registration .attestation-section,
+    .wa-registration .requirements-section,
+    .wa-registration .action-section {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .wa-registration .page-break {
+        break-before: page;
+    }
+}

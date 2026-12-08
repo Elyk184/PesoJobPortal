@@ -2,17 +2,6 @@
 
 @section('title', 'Association | Accepted Requests')
 
-@section('dashboard-mobile-brand')
-    <div class="dashboard-mobile-brand">
-        <img src="{{ asset('images/logo.png') }}" alt="PESO Logo">
-        <span>Association Portal</span>
-    </div>
-@endsection
-
-@section('dashboard-sidebar')
-    @include('dashboard.partials.association-nav')
-@endsection
-
 @section('content')
     <section aria-label="Accepted Requests">
         <div class="dashboard-topbar">
