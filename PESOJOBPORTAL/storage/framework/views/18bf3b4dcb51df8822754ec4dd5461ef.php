@@ -452,6 +452,7 @@
             'ofw' => 'OFW Portal',
             'employer' => 'Employer Portal',
             'admin' => 'Admin Portal',
+            'association' => 'Association Portal',
             default => 'Jobseeker Portal',
         };
     ?>

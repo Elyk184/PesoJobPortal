@@ -46,6 +46,7 @@ class User extends Authenticatable
             'admin'    => route('admin.dashboard'),
             'employer' => route('employer.dashboard'),
             'ofw'      => route('ofw.dashboard'),
+            'association' => route('association.dashboard'),
             default    => route('jobseeker.dashboard'),
         };
     }

@@ -5,6 +5,7 @@
         'ofw' => 'OFW Portal',
         'employer' => 'Employer Portal',
         'admin' => 'Admin Portal',
+        'association' => 'Association Portal',
         default => 'Jobseeker Portal',
     };
 ?>
@@ -123,6 +124,33 @@
                 <a href="<?php echo e(route('employer.jobs.manage')); ?>" class="dashboard-nav-link <?php echo e(request()->routeIs('employer.jobs.manage') ? 'is-active' : ''); ?>">
                     <i class="bi bi-briefcase"></i>
                     <span>Manage Jobs</span>
+                </a>
+            </div>
+        <?php elseif($role === 'association'): ?>
+            <div class="dashboard-nav-section">
+                <div class="dashboard-nav-label">Overview</div>
+                <a href="<?php echo e(route('association.dashboard')); ?>" class="dashboard-nav-link <?php echo e(request()->routeIs('association.dashboard') ? 'is-active' : ''); ?>">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </div>
+            <div class="dashboard-nav-section">
+                <div class="dashboard-nav-label">Association</div>
+                <a href="<?php echo e(route('association.profile')); ?>" class="dashboard-nav-link <?php echo e(request()->routeIs('association.profile') ? 'is-active' : ''); ?>">
+                    <i class="bi bi-person"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="<?php echo e(route('association.registration-form')); ?>" class="dashboard-nav-link <?php echo e(request()->routeIs('association.registration-form') ? 'is-active' : ''); ?>">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>Registration</span>
+                </a>
+                <a href="<?php echo e(route('association.accepted-requests')); ?>" class="dashboard-nav-link <?php echo e(request()->routeIs('association.accepted-requests') ? 'is-active' : ''); ?>">
+                    <i class="bi bi-check2-circle"></i>
+                    <span>Accepted Requests</span>
+                </a>
+                <a href="<?php echo e(route('association.submitted-requests')); ?>" class="dashboard-nav-link <?php echo e(request()->routeIs('association.submitted-requests') ? 'is-active' : ''); ?>">
+                    <i class="bi bi-list-check"></i>
+                    <span>Submitted Requests</span>
                 </a>
             </div>
         <?php elseif($role === 'admin'): ?>

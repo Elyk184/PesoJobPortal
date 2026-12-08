@@ -83,6 +83,14 @@ Route::middleware(['auth', 'role:ofw'])->prefix('ofw')->name('ofw.')->group(func
     Route::post('/dmw-download', [OfwController::class, 'downloadDmw'])->name('dmw-download');
 });
 
+Route::middleware(['auth', 'role:association'])->prefix('association')->name('association.')->group(function () {
+    Route::view('/dashboard', 'dashboard.association')->name('dashboard');
+    Route::view('/accepted-requests', 'dashboard.association.accepted-requests')->name('accepted-requests');
+    Route::view('/profile', 'dashboard.association.profile')->name('profile');
+    Route::view('/registration-form', 'dashboard.association.registration-form')->name('registration-form');
+    Route::view('/submitted-requests', 'dashboard.association.submitted-requests')->name('submitted-requests');
+});
+
 // Employer routes (protected)
 Route::middleware(['auth', 'role:employer'])->prefix('employer')->name('employer.')->group(function () {
     Route::get('/dashboard', [EmployerController::class, 'dashboard'])->name('dashboard');
