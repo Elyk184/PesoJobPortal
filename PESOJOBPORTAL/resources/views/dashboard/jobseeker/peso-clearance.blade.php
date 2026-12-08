@@ -347,15 +347,20 @@
 												<label class="clearance-upload-label" for="pesoClearanceReceiptRenewal">PESO Clearance Assurance Receipt <span class="text-danger">*</span></label>
 												<input id="pesoClearanceReceiptRenewal" type="file" name="peso_clearance_assurance_receipt" class="form-control @error('peso_clearance_assurance_receipt') is-invalid @enderror" accept=".pdf,.jpg,.jpeg,.png" required>
 												<div class="clearance-upload-help">Upload a clear copy of the assurance receipt in PDF, JPG, or PNG format.</div>
+												<label class="clearance-upload-label mt-3" for="receiptNumberRenewal">OR / Receipt Number</label>
+												<input id="receiptNumberRenewal" type="text" name="receipt_number" class="form-control @error('receipt_number') is-invalid @enderror" value="{{ old('receipt_number') }}" maxlength="100" placeholder="Enter the number printed on your receipt">
+												@error('receipt_number')
+													<div class="invalid-feedback d-block">{{ $message }}</div>
+												@enderror
 												@error('peso_clearance_assurance_receipt')
 													<div class="invalid-feedback d-block">{{ $message }}</div>
 												@enderror
 											</div>
 
 											<div class="clearance-upload-card mb-3">
-												<label class="clearance-upload-label" for="barangayClearanceRenewal">Barangay Clearance <span class="text-danger">*</span></label>
+												<label class="clearance-upload-label" for="barangayClearanceRenewal">Valid ID or Barangay Clearance <span class="text-danger">*</span></label>
 												<input id="barangayClearanceRenewal" type="file" name="barangay_clearance" class="form-control @error('barangay_clearance') is-invalid @enderror" accept=".pdf,.jpg,.jpeg,.png" required>
-												<div class="clearance-upload-help">This document confirms your barangay clearance and residency record.</div>
+												<div class="clearance-upload-help">Upload a clear copy of any valid government-issued ID or your Barangay Clearance.</div>
 												@error('barangay_clearance')
 													<div class="invalid-feedback d-block">{{ $message }}</div>
 												@enderror
@@ -424,7 +429,7 @@
 									</div>
 									<div class="clearance-request-body">
 										<div class="clearance-note small mb-3">
-											<i class="bi bi-info-circle me-2"></i>Prepare your receipt, barangay clearance, and first-time jobseeker document if applicable before submitting.
+												<i class="bi bi-info-circle me-2"></i>Prepare your receipt, a valid ID or Barangay Clearance, and first-time jobseeker document if applicable before submitting.
 										</div>
 
 										<form method="POST" action="{{ route('jobseeker.peso-clearance.request') }}" enctype="multipart/form-data">
@@ -438,15 +443,20 @@
 												<label class="clearance-upload-label" for="pesoClearanceReceipt">PESO Clearance Assurance Receipt <span class="text-danger">*</span></label>
 												<input id="pesoClearanceReceipt" type="file" name="peso_clearance_assurance_receipt" class="form-control @error('peso_clearance_assurance_receipt') is-invalid @enderror" accept=".pdf,.jpg,.jpeg,.png" required>
 												<div class="clearance-upload-help">Upload a clear copy of the assurance receipt in PDF, JPG, or PNG format.</div>
+												<label class="clearance-upload-label mt-3" for="receiptNumber">OR / Receipt Number</label>
+												<input id="receiptNumber" type="text" name="receipt_number" class="form-control @error('receipt_number') is-invalid @enderror" value="{{ old('receipt_number') }}" maxlength="100" placeholder="Enter the number printed on your receipt">
+												@error('receipt_number')
+													<div class="invalid-feedback d-block">{{ $message }}</div>
+												@enderror
 												@error('peso_clearance_assurance_receipt')
 													<div class="invalid-feedback d-block">{{ $message }}</div>
 												@enderror
 											</div>
 
 											<div class="clearance-upload-card mb-3">
-												<label class="clearance-upload-label" for="barangayClearance">Barangay Clearance <span class="text-danger">*</span></label>
+												<label class="clearance-upload-label" for="barangayClearance">Valid ID or Barangay Clearance <span class="text-danger">*</span></label>
 												<input id="barangayClearance" type="file" name="barangay_clearance" class="form-control @error('barangay_clearance') is-invalid @enderror" accept=".pdf,.jpg,.jpeg,.png" required>
-												<div class="clearance-upload-help">This document confirms your barangay clearance and residency record.</div>
+												<div class="clearance-upload-help">Upload a clear copy of any valid government-issued ID or your Barangay Clearance.</div>
 												@error('barangay_clearance')
 													<div class="invalid-feedback d-block">{{ $message }}</div>
 												@enderror

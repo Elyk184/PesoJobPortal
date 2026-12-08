@@ -771,6 +771,7 @@ class JobseekerController extends Controller
 
         $request->validate([
             'remarks' => ['nullable', 'string', 'max:500'],
+            'receipt_number' => ['nullable', 'string', 'max:100'],
             'peso_clearance_assurance_receipt' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
             'barangay_clearance' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
             'is_first_time_jobseeker' => ['nullable', 'boolean'],
@@ -806,6 +807,7 @@ class JobseekerController extends Controller
             'expiry_date' => null,
             'status' => 'pending',
             'remarks' => trim((string) $request->input('remarks', '')) ?: 'PESO clearance request submitted by jobseeker.',
+            'receipt_number' => $request->input('receipt_number'),
             'peso_clearance_assurance_receipt_path' => $pesoClearanceReceiptPath,
             'barangay_clearance_path' => $barangayClearancePath,
             'is_first_time_jobseeker' => $request->boolean('is_first_time_jobseeker'),

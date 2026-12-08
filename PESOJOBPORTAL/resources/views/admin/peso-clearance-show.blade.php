@@ -50,6 +50,10 @@
                                     <dt class="col-sm-4 text-muted fw-normal">Remarks</dt>
                                     <dd class="col-sm-8 mb-0">{{ $clearance->remarks }}</dd>
                                 @endif
+                                @if($clearance->receipt_number)
+                                    <dt class="col-sm-4 text-muted fw-normal">OR / Receipt Number</dt>
+                                    <dd class="col-sm-8 mb-0">{{ $clearance->receipt_number }}</dd>
+                                @endif
                             </dl>
 
                             <div class="mt-4">
@@ -81,7 +85,7 @@
                                 @if ($clearance->barangay_clearance_path)
                                     <div class="mb-0 p-3 border rounded-3 bg-light">
                                         <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-                                            <strong>Barangay Clearance</strong>
+                                            <strong>Valid ID or Barangay Clearance</strong>
                                             <a href="{{ asset('storage/' . $clearance->barangay_clearance_path) }}" target="_blank" class="small text-decoration-none">Open in new tab</a>
                                         </div>
                                         @php
@@ -91,7 +95,7 @@
 
                                         <div>
                                             @if(in_array($barangayExt, ['jpg','jpeg','png','gif']))
-                                                <a href="{{ $barangayUrl }}" target="_blank" class="d-block text-center"><img src="{{ $barangayUrl }}" alt="Barangay Clearance" class="img-fluid rounded-3 border bg-white" style="max-height:300px; object-fit:contain;"></a>
+                                                <a href="{{ $barangayUrl }}" target="_blank" class="d-block text-center"><img src="{{ $barangayUrl }}" alt="Valid ID or Barangay Clearance" class="img-fluid rounded-3 border bg-white" style="max-height:300px; object-fit:contain;"></a>
                                             @elseif($barangayExt === 'pdf')
                                                 <div class="border rounded-3 overflow-hidden bg-white"><iframe src="{{ $barangayUrl }}" style="width:100%; height:320px;" frameborder="0"></iframe></div>
                                             @else
