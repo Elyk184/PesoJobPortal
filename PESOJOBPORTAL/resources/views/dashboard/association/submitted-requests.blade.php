@@ -1,24 +1,62 @@
 @extends('layouts.dashboard')
 
-@section('title', 'Submitted Requests | Association Portal')
+@section('title', 'Association | Submitted Requests')
+
+@section('dashboard-mobile-brand')
+    <div class="dashboard-mobile-brand">
+        <img src="{{ asset('images/logo.png') }}" alt="PESO Logo">
+        <span>Association Portal</span>
+    </div>
+@endsection
+
+@section('dashboard-sidebar')
+    @include('dashboard.partials.association-nav')
+@endsection
 
 @section('content')
-    <section aria-label="Submitted association requests">
+    <section aria-label="Submitted requests">
         <div class="dashboard-topbar">
             <div>
                 <div class="dashboard-topbar-title">Submitted Requests</div>
-                <div class="dashboard-topbar-subtitle">Track requests sent to PESO</div>
+                <div class="dashboard-topbar-subtitle">All your association requests and their current status</div>
             </div>
         </div>
-        <div class="dashboard-section-card p-4">
-            <div class="d-flex align-items-start gap-3">
-                <i class="bi bi-list-check text-primary fs-3" aria-hidden="true"></i>
-                <div>
-                    <h1 class="h5 fw-bold">No submitted requests to show</h1>
-                    <p class="text-muted mb-3">Association request submission and tracking will appear here when that service is available.</p>
-                    <a href="{{ route('association.dashboard') }}" class="btn btn-outline-primary btn-sm">Back to dashboard</a>
+
+        <div class="dashboard-section-card p-3 p-lg-4">
+            @if($submittedRequests->isEmpty())
+                <p class="text-muted mb-0">No requests submitted yet.</p>
+            @else
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Subject</th>
+                                <th>Association</th>
+                                <th>Type</th>
+                                <th>Contact Person</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($submittedRequests as $req)
+                                <tr>
+                                    <td>{{ $req->subject }}</td>
+                                    <td>{{ $req->association_name }}</td>
+                                    <td>{{ $req->request_type }}</td>
+                                    <td>{{ $req->contact_person }}</td>
+                                    <td>
+                                        <span class="badge text-bg-{{ match($req->status) { 'submitted' => 'warning', 'accepted' => 'success', 'rejected' => 'danger', 'open' => 'primary', 'under_review' => 'warning', 'resolved' => 'success', default => 'secondary' } }}">
+                                            {{ ucfirst(str_replace('_', ' ', $req->status)) }}
+                                        </span>
+                                    </td>
+                                    <td>{{ $req->created_at->format('M d, Y') }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
-            </div>
+            @endif
         </div>
     </section>
 @endsection
