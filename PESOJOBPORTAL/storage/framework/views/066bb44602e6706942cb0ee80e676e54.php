@@ -1,15 +1,20 @@
 <?php $__env->startSection('title', 'Association | Dashboard'); ?>
 
-<?php $__env->startSection('dashboard-mobile-brand'); ?>
-    <div class="dashboard-mobile-brand">
-        <img src="<?php echo e(asset('images/logo.png')); ?>" alt="PESO Logo">
-        <span>Association Portal</span>
-    </div>
-<?php $__env->stopSection(); ?>
-
-<?php $__env->startSection('dashboard-sidebar'); ?>
-    <?php echo $__env->make('dashboard.partials.association-nav', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
-<?php $__env->stopSection(); ?>
+<?php
+    $associationUser = $associationUser ?? auth()->user();
+    $profileSummary = $profileSummary ?? [
+        'name' => $associationUser?->name,
+        'email' => $associationUser?->email,
+        'phone' => null,
+        'address' => null,
+    ];
+    $requestStats = $requestStats ?? [
+        'open' => 0,
+        'under_review' => 0,
+        'resolved' => 0,
+    ];
+    $submittedRequests = $submittedRequests ?? collect();
+?>
 
 <?php $__env->startSection('content'); ?>
     <section aria-label="Association dashboard">

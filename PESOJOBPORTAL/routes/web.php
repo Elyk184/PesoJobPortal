@@ -84,7 +84,7 @@ Route::middleware(['auth', 'role:ofw'])->prefix('ofw')->name('ofw.')->group(func
 });
 
 Route::middleware(['auth', 'role:association'])->prefix('association')->name('association.')->group(function () {
-    Route::view('/dashboard', 'dashboard.association')->name('dashboard');
+    Route::view('/dashboard', 'dashboard.association.dashboard')->name('dashboard');
     Route::view('/accepted-requests', 'dashboard.association.accepted-requests')->name('accepted-requests');
     Route::view('/profile', 'dashboard.association.profile')->name('profile');
     Route::view('/registration-form', 'dashboard.association.registration-form')->name('registration-form');

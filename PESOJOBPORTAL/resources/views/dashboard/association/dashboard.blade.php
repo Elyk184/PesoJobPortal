@@ -2,16 +2,21 @@
 
 @section('title', 'Association | Dashboard')
 
-@section('dashboard-mobile-brand')
-    <div class="dashboard-mobile-brand">
-        <img src="{{ asset('images/logo.png') }}" alt="PESO Logo">
-        <span>Association Portal</span>
-    </div>
-@endsection
-
-@section('dashboard-sidebar')
-    @include('dashboard.partials.association-nav')
-@endsection
+@php
+    $associationUser = $associationUser ?? auth()->user();
+    $profileSummary = $profileSummary ?? [
+        'name' => $associationUser?->name,
+        'email' => $associationUser?->email,
+        'phone' => null,
+        'address' => null,
+    ];
+    $requestStats = $requestStats ?? [
+        'open' => 0,
+        'under_review' => 0,
+        'resolved' => 0,
+    ];
+    $submittedRequests = $submittedRequests ?? collect();
+@endphp
 
 @section('content')
     <section aria-label="Association dashboard">
