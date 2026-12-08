@@ -543,7 +543,7 @@ CREATE TABLE `users` (
   `email` varchar(255) NOT NULL,
   `profile_photo` varchar(255) DEFAULT NULL,
   `username` varchar(255) DEFAULT NULL,
-  `role` enum('admin','employer','jobseeker') NOT NULL DEFAULT 'jobseeker',
+  `role` enum('admin','employer','jobseeker','ofw','association') NOT NULL DEFAULT 'jobseeker',
   `is_approved` tinyint(1) DEFAULT NULL,
   `approved_at` timestamp NULL DEFAULT NULL,
   `is_employer_verified` tinyint(1) NOT NULL DEFAULT 0,
