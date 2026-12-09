@@ -60,6 +60,12 @@
                 @endif
             </a>
         </li>
+        <li class="sidebar-menu-item">
+            <a href="{{ route('admin.ofw-rfa-submissions') }}" class="sidebar-menu-link {{ request()->routeIs('admin.ofw-rfa-submissions*') ? 'active' : '' }}">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>OFW Submissions</span>
+            </a>
+        </li>
         {{--  <li class="sidebar-menu-item">
             <a href="{{ route('admin.document-verification') }}" class="sidebar-menu-link {{ request()->routeIs('admin.document-verification') ? 'active' : '' }}">
                 <i class="bi bi-file-earmark"></i>
@@ -115,7 +121,7 @@
                 @endif
             </a>
         </li>
-       
+
 
         <li style="padding: 0; margin: 1rem 0;"><div class="sidebar-menu-divider"></div></li>
 

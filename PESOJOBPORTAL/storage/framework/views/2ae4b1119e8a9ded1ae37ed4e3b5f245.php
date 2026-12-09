@@ -60,6 +60,12 @@
                 <?php endif; ?>
             </a>
         </li>
+        <li class="sidebar-menu-item">
+            <a href="<?php echo e(route('admin.ofw-rfa-submissions')); ?>" class="sidebar-menu-link <?php echo e(request()->routeIs('admin.ofw-rfa-submissions*') ? 'active' : ''); ?>">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>OFW Submissions</span>
+            </a>
+        </li>
         
 
         <li style="padding: 0; margin: 1rem 0;"><div class="sidebar-menu-divider"></div></li>
@@ -110,7 +116,7 @@
                 <?php endif; ?>
             </a>
         </li>
-       
+
 
         <li style="padding: 0; margin: 1rem 0;"><div class="sidebar-menu-divider"></div></li>
 
