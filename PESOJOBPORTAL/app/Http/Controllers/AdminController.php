@@ -10,6 +10,7 @@ use App\Models\PesoClearance;
 use App\Models\JobseekerAddress;
 use App\Models\JobseekerPersonalInformation;
 use App\Models\RecruitmentActivityRequest;
+use App\Models\OfwRfaSubmission;
 use App\Models\CompanyProfile;
 use App\Models\EmployerNotification;
 use App\Models\PortalNotification;
@@ -50,6 +51,34 @@ class AdminController extends Controller
         $recentApplications = JobApplication::with(['user', 'job'])->latest()->limit(5)->get();
 
         return view('dashboard.admin', compact('stats', 'recentUsers', 'recentJobs', 'recentApplications'));
+    }
+
+    // Employer Verification
+    public function ofwRfaSubmissions(): View
+    {
+        $submissions = OfwRfaSubmission::query()
+            ->with('user')
+            ->latest()
+            ->paginate(20);
+
+        return view('admin.ofw-rfa-submissions.index', compact('submissions'));
+    }
+
+    public function showOfwRfaSubmission(OfwRfaSubmission $submission): View
+    {
+        $submission->load('user');
+
+        return view('admin.ofw-rfa-submissions.show', compact('submission'));
+    }
+
+    public function downloadOfwRfaDocument(OfwRfaSubmission $submission, string $document)
+    {
+        abort_unless(in_array($document, ['contract', 'passport'], true), 404);
+
+        $path = $submission->documents[$document] ?? null;
+        abort_unless($path && Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->download($path);
     }
 
     // Employer Verification

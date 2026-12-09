@@ -192,7 +192,7 @@
 <div class="rfa-body">
 <div class="rfa-wrapper">
 
-    <form class="rfa-sheet" method="POST" action="{{ route('ofw.rfa.download') }}" enctype="multipart/form-data" id="rfaForm">
+    <form class="rfa-sheet" method="POST" action="{{ route('ofw.rfa.submit') }}" enctype="multipart/form-data" id="rfaForm">
         @csrf
 
         @if ($errors->any())

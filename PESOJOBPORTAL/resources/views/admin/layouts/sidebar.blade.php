@@ -51,7 +51,13 @@
                 <span>LRA/SRA Approvals</span>
             </a>
         </li>
-   
+        <li class="sidebar-menu-item">
+            <a href="{{ route('admin.ofw-rfa-submissions') }}" class="sidebar-menu-link {{ request()->routeIs('admin.ofw-rfa-submissions*') ? 'active' : '' }}">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>OFW RFA Submissions</span>
+            </a>
+        </li>
+
 
         <li style="padding: 0; margin: 1rem 0;"><div class="sidebar-menu-divider"></div></li>
 
@@ -104,7 +110,7 @@
                 @endif
             </a>
         </li>
-      
+
 
         <li style="padding: 0; margin: 1rem 0;"><div class="sidebar-menu-divider"></div></li>
 

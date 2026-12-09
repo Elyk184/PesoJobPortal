@@ -190,7 +190,7 @@
 <div class="rfa-body">
 <div class="rfa-wrapper">
 
-    <form class="rfa-sheet" method="POST" action="<?php echo e(route('ofw.rfa.download')); ?>" enctype="multipart/form-data" id="rfaForm">
+    <form class="rfa-sheet" method="POST" action="<?php echo e(route('ofw.rfa.submit')); ?>" enctype="multipart/form-data" id="rfaForm">
         <?php echo csrf_field(); ?>
 
         <?php if($errors->any()): ?>
@@ -202,7 +202,7 @@
 
         <div class="rfa-header">
             <div class="rfa-logo">
-                <img src="<?php echo e(asset('images/owwa-logo.png')); ?>" alt="OWWA">
+                <img src="<?php echo e(asset('images/owwa.png')); ?>" alt="OWWA">
             </div>
 
             <div class="rfa-header-center">
@@ -352,11 +352,12 @@
         </div>
 
         <div class="rfa-actions">
-            <button type="submit" class="rfa-btn-submit">Download PDF</button>
+            <button type="submit" class="rfa-btn-submit">Submit to Admin</button>
         </div>
     </form>
 
 </div>
 </div>
 <?php $__env->stopSection(); ?>
+
 <?php echo $__env->make('layouts.dashboard', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\PesoJobPortal\PESOJOBPORTAL\resources\views/ofw/rfa-form.blade.php ENDPATH**/ ?>

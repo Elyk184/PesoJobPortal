@@ -75,8 +75,11 @@ Route::middleware(['auth', 'role:jobseeker'])->prefix('jobseeker')->name('jobsee
 // OFW routes (protected)
 Route::middleware(['auth', 'role:ofw'])->prefix('ofw')->name('ofw.')->group(function () {
     Route::get('/dashboard', [OfwController::class, 'dashboard'])->name('dashboard');
+    Route::get('/profile', [OfwController::class, 'profile'])->name('profile');
+    Route::post('/profile', [OfwController::class, 'updateProfile'])->name('profile.update');
     Route::get('/owwa-request', [OfwController::class, 'owwaRequest'])->name('owwa-request');
     Route::get('/rfa-form', [OfwController::class, 'rfaForm'])->name('rfa.form');
+    Route::post('/rfa-submit', [OfwController::class, 'submitRfa'])->name('rfa.submit');
     Route::post('/rfa-download', [OfwController::class, 'downloadRfa'])->name('rfa.download');
     Route::get('/accepted-requests', [OfwController::class, 'acceptedRequests'])->name('accepted-requests');
     Route::get('/submitted-requests', [OfwController::class, 'submittedRequests'])->name('submitted-requests');
@@ -228,6 +231,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/lra-sra-approvals/{activityRequest}/download-certification', [AdminController::class, 'downloadLraSraCertification'])->name('lra-sra.download-certification');
     Route::post('/lra-sra-approvals/{activityRequest}/approve', [AdminController::class, 'approveLraSra'])->name('lra-sra.approve');
     Route::post('/lra-sra-approvals/{activityRequest}/reject', [AdminController::class, 'rejectLraSra'])->name('lra-sra.reject');
+
+    Route::get('/ofw-rfa-submissions', [AdminController::class, 'ofwRfaSubmissions'])->name('ofw-rfa-submissions');
+    Route::get('/ofw-rfa-submissions/{submission}', [AdminController::class, 'showOfwRfaSubmission'])->name('ofw-rfa-submissions.show');
+    Route::get('/ofw-rfa-submissions/{submission}/documents/{document}', [AdminController::class, 'downloadOfwRfaDocument'])->name('ofw-rfa-submissions.document');
 
     Route::get('/document-verification', [AdminController::class, 'documentVerification'])->name('document-verification');
     Route::post('/document-verification/{documentId}/approve', [AdminController::class, 'approveDocument'])->name('documents.approve');

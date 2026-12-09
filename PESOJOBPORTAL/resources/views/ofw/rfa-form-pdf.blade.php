@@ -52,7 +52,7 @@ body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #000; font-s
 <body>
 <div class="page">
   <div class="header">
-    <div class="logo">@if($owwa_logo)<img src="{{ $owwa_logo }}" alt="OWWA">@endif</div>
+    <div class="logo">@if(!empty($owwa_logo))<img src="{{ $owwa_logo }}" alt="OWWA">@endif</div>
     <div class="header-center"><p>DEPARTMENT OF LABOR AND EMPLOYMENT</p><p class="bold">OVERSEAS WORKERS WELFARE ADMINISTRATION</p><p>Regional Welfare Office No. 10</p><p>Cagayan de Oro City</p><p class="main-title">REQUEST FOR ASSISTANCE FORM</p></div>
     <div class="stamp">THIS FORM IS<br>NOT FOR SALE</div>
   </div>
@@ -81,7 +81,7 @@ body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #000; font-s
   <div class="notice">I certify that the information provided in this form is true and correct to the best of my knowledge.</div>
   <div class="page-number">1</div>
 </div>
-@if($contract_image)<div class="page"><div class="attachment"><div class="attachment-title">Page 2 - Employment Contract</div><div class="attachment-subtitle">Uploaded image attachment</div><div class="uploaded"><img src="{{ $contract_image }}" alt="Employment Contract"></div></div><div class="page-number">2</div></div>@endif
-@if($passport_image)<div class="page"><div class="attachment"><div class="attachment-title">Page 3 - Passport / Travel Document</div><div class="attachment-subtitle">Uploaded image attachment</div><div class="uploaded"><img src="{{ $passport_image }}" alt="Passport"></div></div><div class="page-number">3</div></div>@endif
+@if(!empty($contract_image))<div class="page"><div class="attachment"><div class="attachment-title">Page 2 - Employment Contract</div><div class="attachment-subtitle">Uploaded image attachment</div><div class="uploaded"><img src="{{ $contract_image }}" alt="Employment Contract"></div></div><div class="page-number">2</div></div>@endif
+@if(!empty($passport_image))<div class="page"><div class="attachment"><div class="attachment-title">Page 3 - Passport / Travel Document</div><div class="attachment-subtitle">Uploaded image attachment</div><div class="uploaded"><img src="{{ $passport_image }}" alt="Passport"></div></div><div class="page-number">3</div></div>@endif
 </body>
 </html>
