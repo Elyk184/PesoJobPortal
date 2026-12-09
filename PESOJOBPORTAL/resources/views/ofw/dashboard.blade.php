@@ -49,7 +49,7 @@
                 </div>
 
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="{{ route('ofw.owwa-request') }}" class="btn btn-danger px-3 shadow-sm">
+                    <a href="{{ route('ofw.rfa.form') }}" class="btn btn-danger px-3 shadow-sm">
                         <i class="bi bi-file-earmark-plus me-2"></i>Start OWWA RFA
                     </a>
                     @if(optional(auth()->user())->role === 'ofw')
@@ -118,7 +118,7 @@
                     <p class="text-muted mb-3">
                         Start a new OWWA assistance request using the official RFA form.
                     </p>
-                    <a href="{{ route('ofw.owwa-request') }}" class="btn btn-danger w-100">
+                    <a href="{{ route('ofw.rfa.form') }}" class="btn btn-danger w-100">
                         <i class="bi bi-arrow-right me-2"></i>Open Page
                     </a>
                 </div>
@@ -150,6 +150,20 @@
                     </p>
                     <a href="{{ route('ofw.submitted-requests') }}" class="btn btn-outline-primary w-100">
                         <i class="bi bi-arrow-right me-2"></i>Open Page
+                    </a>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="dashboard-section-card h-100 p-3 p-lg-4">
+                    <div class="d-flex align-items-center justify-content-between gap-3 mb-3 border-bottom pb-3">
+                        <h3 class="h5 mb-0 fw-bold"><i class="bi bi-person-circle me-2"></i>My Profile</h3>
+                        <span class="badge rounded-pill text-bg-secondary">Account</span>
+                    </div>
+                    <p class="text-muted mb-3">
+                        Update your personal information, contact details, and employment info.
+                    </p>
+                    <a href="{{ route('ofw.profile') }}" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-arrow-right me-2"></i>Open Profile
                     </a>
                 </div>
             </div>

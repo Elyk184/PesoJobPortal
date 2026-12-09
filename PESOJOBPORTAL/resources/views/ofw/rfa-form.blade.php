@@ -203,7 +203,7 @@
 
         <div class="rfa-header">
             <div class="rfa-logo">
-                <img src="{{ asset('images/owwa-logo.png') }}" alt="OWWA">
+                <img src="{{ asset('images/owwa.png') }}" alt="OWWA">
             </div>
 
             <div class="rfa-header-center">
@@ -352,7 +352,7 @@
         </div>
 
         <div class="rfa-actions">
-            <button type="submit" class="rfa-btn-submit">Download PDF</button>
+            <button type="submit" class="rfa-btn-submit">Submit to Admin</button>
         </div>
     </form>
 
