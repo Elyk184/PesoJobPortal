@@ -232,9 +232,13 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/lra-sra-approvals/{activityRequest}/approve', [AdminController::class, 'approveLraSra'])->name('lra-sra.approve');
     Route::post('/lra-sra-approvals/{activityRequest}/reject', [AdminController::class, 'rejectLraSra'])->name('lra-sra.reject');
 
+    Route::get('/associations', [AdminController::class, 'associationRegistrations'])->name('associations');
     Route::get('/ofw-rfa-submissions', [AdminController::class, 'ofwRfaSubmissions'])->name('ofw-rfa-submissions');
     Route::get('/ofw-rfa-submissions/{submission}', [AdminController::class, 'showOfwRfaSubmission'])->name('ofw-rfa-submissions.show');
+    Route::get('/ofw-rfa-submissions/{submission}/download', [AdminController::class, 'downloadOfwRfaSubmission'])->name('ofw-rfa-submissions.download');
     Route::get('/ofw-rfa-submissions/{submission}/documents/{document}', [AdminController::class, 'downloadOfwRfaDocument'])->name('ofw-rfa-submissions.document');
+    Route::post('/ofw-rfa-submissions/{submission}/status', [AdminController::class, 'updateOfwRfaStatus'])->name('ofw-rfa-submissions.status');
+    Route::delete('/ofw-rfa-submissions/{submission}', [AdminController::class, 'deleteOfwRfaSubmission'])->name('ofw-rfa-submissions.delete');
 
     Route::get('/document-verification', [AdminController::class, 'documentVerification'])->name('document-verification');
     Route::post('/document-verification/{documentId}/approve', [AdminController::class, 'approveDocument'])->name('documents.approve');

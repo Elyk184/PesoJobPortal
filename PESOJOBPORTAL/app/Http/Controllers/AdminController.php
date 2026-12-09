@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\AssociationRegistration;
 use App\Models\PesoJob;
 use App\Models\JobApplication;
 use App\Models\IssuedClearance;
@@ -18,6 +19,7 @@ use App\Models\UserNotification;
 use App\Services\CertificationService;
 use App\Services\PesoClearanceService;
 use App\Services\PesoClearanceDocumentService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\View\View;
 use Illuminate\Http\Request;
@@ -54,14 +56,71 @@ class AdminController extends Controller
     }
 
     // Employer Verification
-    public function ofwRfaSubmissions(): View
+    public function ofwRfaSubmissions(Request $request): View
     {
-        $submissions = OfwRfaSubmission::query()
-            ->with('user')
-            ->latest()
-            ->paginate(20);
+        $filter = $request->query('filter', 'all');
+        if (! in_array($filter, ['all', 'submitted', 'accepted', 'rejected'], true)) {
+            $filter = 'all';
+        }
 
-        return view('admin.ofw-rfa-submissions.index', compact('submissions'));
+        $statusCounts = OfwRfaSubmission::query()
+            ->selectRaw('status, COUNT(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status');
+        $ofwStats = [
+            'all' => $statusCounts->sum(),
+            'submitted' => $statusCounts['submitted'] ?? 0,
+            'accepted' => $statusCounts['accepted'] ?? 0,
+            'rejected' => $statusCounts['rejected'] ?? 0,
+        ];
+
+        $search = trim((string) $request->query('search', ''));
+        $query = OfwRfaSubmission::query()
+            ->with('user')
+            ->latest();
+        if ($filter !== 'all') {
+            $query->where('status', $filter);
+        }
+        if ($search !== '') {
+            $query->where(function ($submissionsQuery) use ($search) {
+                $submissionsQuery
+                    ->where('e_cares_ticket_number', 'like', '%'.$search.'%')
+                    ->orWhereHas('user', function ($userQuery) use ($search) {
+                        $userQuery->where('name', 'like', '%'.$search.'%');
+                    });
+            });
+        }
+        $submissions = $query->paginate(20)->withQueryString();
+
+        return view('admin.ofw-submissions', compact('submissions', 'filter', 'ofwStats', 'search'));
+    }
+
+    public function associationRegistrations(Request $request): View
+    {
+        $filter = $request->query('filter', 'all');
+        if (! in_array($filter, ['all', 'submitted', 'accepted', 'rejected'], true)) {
+            $filter = 'all';
+        }
+
+        $statusCounts = AssociationRegistration::query()
+            ->selectRaw('status, COUNT(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status');
+        $stats = [
+            'all' => $statusCounts->sum(),
+            'submitted' => $statusCounts['submitted'] ?? 0,
+            'accepted' => $statusCounts['accepted'] ?? 0,
+            'rejected' => $statusCounts['rejected'] ?? 0,
+        ];
+
+        $query = AssociationRegistration::query()->with('user')->latest();
+        if ($filter !== 'all') {
+            $query->where('status', $filter);
+        }
+
+        $requests = $query->paginate(20)->withQueryString();
+
+        return view('admin.associations', compact('requests', 'filter', 'stats'));
     }
 
     public function showOfwRfaSubmission(OfwRfaSubmission $submission): View
@@ -78,7 +137,90 @@ class AdminController extends Controller
         $path = $submission->documents[$document] ?? null;
         abort_unless($path && Storage::disk('local')->exists($path), 404);
 
-        return Storage::disk('local')->download($path);
+        return response()->download(Storage::disk('local')->path($path));
+    }
+
+    public function downloadOfwRfaSubmission(OfwRfaSubmission $submission)
+    {
+        $formData = $submission->form_data ?? [];
+        $documents = $submission->documents ?? [];
+        $imagePaths = [];
+
+        foreach (['contract', 'passport'] as $document) {
+            $path = $documents[$document] ?? null;
+            if ($path && Storage::disk('local')->exists($path)) {
+                $mimeType = mime_content_type(Storage::disk('local')->path($path));
+                if ($mimeType && str_starts_with($mimeType, 'image/')) {
+                    $imagePaths[$document.'_image'] = Storage::disk('local')->path($path);
+                }
+            }
+        }
+
+        $caseOptions = [
+            'legal' => 'Legal Assistance',
+            'medical' => 'Medical Assistance',
+            'repatriation' => 'Repatriation',
+            'rescue' => 'Rescue / Evacuation',
+            'welfare' => 'Welfare Assistance for Senior OFW Returnees',
+            'compassionate' => 'Compassionate Visit',
+            'shipment' => 'Shipment of Human Remains / Cremains',
+            'food' => 'Food Assistance',
+            'transportation' => 'Transportation Assistance',
+            'shelter' => 'Temporary Shelter',
+            'others' => 'Others',
+        ];
+
+        $pdf = Pdf::loadView('ofw.rfa-form-pdf', array_merge($formData, $imagePaths, [
+            'e_cares_ticket_number' => $submission->e_cares_ticket_number,
+            'case_options' => $caseOptions,
+            'nature_of_case' => $formData['nature_of_case'] ?? [],
+            'owwa_logo' => public_path('images/logo.png'),
+        ]))->setPaper('a4');
+
+        return $pdf->download('owwa-rfa-'.$submission->id.'.pdf');
+    }
+
+    public function updateOfwRfaStatus(Request $request, OfwRfaSubmission $submission): RedirectResponse
+    {
+        $validated = $request->validate([
+            'status' => ['required', 'in:accepted,rejected'],
+        ]);
+
+        $submission->update(['status' => $validated['status']]);
+
+        $portalNotification = PortalNotification::query()->create([
+            'title' => 'OWWA RFA Request '.ucfirst($validated['status']),
+            'message' => 'Your OWWA Request for Assistance has been '.strtolower($validated['status']).'.',
+            'created_by' => $request->user()->id,
+        ]);
+        UserNotification::query()->create([
+            'user_id' => $submission->user_id,
+            'portal_notification_id' => $portalNotification->id,
+            'read_at' => null,
+        ]);
+
+        return redirect()
+            ->route('admin.ofw-rfa-submissions', [
+                'filter' => $request->input('filter', 'all'),
+                'search' => $request->input('search'),
+            ])
+            ->with('success', 'The OFW RFA request was '.strtolower($validated['status']).' and the submitter was notified.');
+    }
+
+    public function deleteOfwRfaSubmission(Request $request, OfwRfaSubmission $submission): RedirectResponse
+    {
+        $paths = array_values($submission->documents ?? []);
+        if ($paths !== []) {
+            Storage::disk('local')->delete($paths);
+        }
+        $submission->delete();
+
+        return redirect()
+            ->route('admin.ofw-rfa-submissions', [
+                'filter' => $request->input('filter', 'all'),
+                'search' => $request->input('search'),
+            ])
+            ->with('success', 'The OFW RFA submission and its attachments were deleted.');
     }
 
     // Employer Verification

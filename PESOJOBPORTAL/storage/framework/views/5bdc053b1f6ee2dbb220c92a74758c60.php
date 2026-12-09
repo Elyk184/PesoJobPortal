@@ -63,7 +63,13 @@
         <li class="sidebar-menu-item">
             <a href="<?php echo e(route('admin.ofw-rfa-submissions')); ?>" class="sidebar-menu-link <?php echo e(request()->routeIs('admin.ofw-rfa-submissions*') ? 'active' : ''); ?>">
                 <i class="bi bi-file-earmark-text"></i>
-                <span>OFW Submissions</span>
+                <span>OFW Requests</span>
+            </a>
+        </li>
+        <li class="sidebar-menu-item">
+            <a href="<?php echo e(route('admin.associations')); ?>" class="sidebar-menu-link <?php echo e(request()->routeIs('admin.associations*') ? 'active' : ''); ?>">
+                <i class="bi bi-people"></i>
+                <span>Associations</span>
             </a>
         </li>
         
