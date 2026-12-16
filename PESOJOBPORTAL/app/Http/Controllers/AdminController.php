@@ -1027,10 +1027,19 @@ class AdminController extends Controller
             }
         }
 
+        $jobseekerAddress = $this->findAutoJobseekerAddress($clearance);
+        $autoResidenceAddress = $this->formatAutoResidenceAddress($jobseekerAddress);
+        $residenceAddress = $issuedClearance?->residence_address
+            ?: $clearance->residence_address
+            ?: $autoResidenceAddress;
+        $applicantName = $issuedClearance?->applicant_name
+            ?: ($clearance->user?->name ?? 'APPLICANT NAME');
+
         return view('admin.clearance-document-view', [
             'clearance' => $clearance,
-            'autoResidenceAddress' => $this->formatAutoResidenceAddress($clearance),
-            'residenceAddress' => $issuedClearance?->residence_address ?? $clearance->residence_address ?? '',
+            'autoResidenceAddress' => $autoResidenceAddress,
+            'residenceAddress' => $residenceAddress,
+            'applicantName' => $applicantName,
             'companyName' => $issuedClearance?->company_name ?? $clearance->company_name ?? '',
             'possessivePronoun' => $possessivePronoun,
             'objectivePronoun' => $objectivePronoun,
@@ -1055,6 +1064,19 @@ class AdminController extends Controller
         return view('admin.peso-clearance-show', compact('clearance'));
     }
 
+    public function updatePesoClearanceReceiptNumber(Request $request, PesoClearance $clearance): RedirectResponse
+    {
+        $validated = $request->validate([
+            'receipt_number' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $clearance->update([
+            'receipt_number' => $validated['receipt_number'] ?? null,
+        ]);
+
+        return back()->with('success', 'OR number updated successfully.');
+    }
+
     public function issuePesoClearance(Request $request, PesoClearance $clearance): RedirectResponse
     {
         if ($clearance->status !== 'pending') {
@@ -1063,6 +1085,8 @@ class AdminController extends Controller
 
         $validated = $request->validate([
             'clearance_number' => ['nullable', 'string', 'max:255', 'unique:peso_clearances,clearance_number,' . $clearance->id],
+            'applicant_name' => ['required', 'string', 'max:255'],
+            'receipt_number' => ['nullable', 'string', 'max:100'],
             'issue_date' => ['nullable', 'date'],
             'expiry_date' => ['nullable', 'date'],
             'residence_address' => 'nullable|string|max:255',
@@ -1078,6 +1102,7 @@ class AdminController extends Controller
         $clearance->update([
             'status' => 'active',
             'clearance_number' => $clearanceNumber,
+            'receipt_number' => $validated['receipt_number'] ?? $clearance->receipt_number,
             'issue_date' => $issueDate,
             'expiry_date' => $expiryDate,
             'remarks' => $clearance->remarks,
@@ -1087,6 +1112,7 @@ class AdminController extends Controller
             ['peso_clearance_id' => $clearance->id],
             [
                 'user_id' => $clearance->user_id,
+                'applicant_name' => $validated['applicant_name'],
                 'clearance_number' => $clearanceNumber,
                 'company_name' => $validated['company_name'] ?? $clearance->company_name ?? null,
                 'residence_address' => $validated['residence_address'] ?? $clearance->residence_address ?? null,
@@ -1096,6 +1122,7 @@ class AdminController extends Controller
         );
 
         $clearance->setAttribute('company_name', $issuedClearance->company_name);
+        $clearance->setAttribute('applicant_name', $issuedClearance->applicant_name);
         $clearance->setAttribute('residence_address', $issuedClearance->residence_address);
 
         // Generate and store clearance document
@@ -1136,13 +1163,13 @@ class AdminController extends Controller
         return back()->with('success', 'PESO clearance request has been declined.');
     }
 
-    private function formatAutoResidenceAddress(PesoClearance $clearance): string
+    private function findAutoJobseekerAddress(PesoClearance $clearance): ?JobseekerAddress
     {
         $baseQuery = JobseekerAddress::query()
             ->where('user_id', $clearance->user_id)
             ->whereIn('type', ['present', 'permanent']);
 
-        $presentAddress = (clone $baseQuery)
+        return (clone $baseQuery)
             ->where('type', 'present')
             ->latest('updated_at')
             ->first()
@@ -1154,6 +1181,10 @@ class AdminController extends Controller
                 ->where('user_id', $clearance->user_id)
                 ->latest('updated_at')
                 ->first();
+    }
+
+    private function formatAutoResidenceAddress(?JobseekerAddress $presentAddress): string
+    {
 
         $parts = array_filter([
             $presentAddress?->barangay,

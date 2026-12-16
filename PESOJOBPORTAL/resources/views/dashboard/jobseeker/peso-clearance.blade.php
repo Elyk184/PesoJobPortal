@@ -344,9 +344,9 @@
 											</div>
 
 											<div class="clearance-upload-card mb-3">
-												<label class="clearance-upload-label" for="pesoClearanceReceiptRenewal">PESO Clearance Assurance Receipt <span class="text-danger">*</span></label>
-												<input id="pesoClearanceReceiptRenewal" type="file" name="peso_clearance_assurance_receipt" class="form-control @error('peso_clearance_assurance_receipt') is-invalid @enderror" accept=".pdf,.jpg,.jpeg,.png" required>
-												<div class="clearance-upload-help">Upload a clear copy of the assurance receipt in PDF, JPG, or PNG format.</div>
+												<label class="clearance-upload-label" for="pesoClearanceReceiptRenewal">PESO Clearance Assurance Receipt</label>
+												<input id="pesoClearanceReceiptRenewal" type="file" name="peso_clearance_assurance_receipt" class="form-control @error('peso_clearance_assurance_receipt') is-invalid @enderror" accept=".pdf,.jpg,.jpeg,.png">
+												<div class="clearance-upload-help">Upload the receipt or enter its OR number below. At least one is required.</div>
 												<label class="clearance-upload-label mt-3" for="receiptNumberRenewal">OR / Receipt Number</label>
 												<input id="receiptNumberRenewal" type="text" name="receipt_number" class="form-control @error('receipt_number') is-invalid @enderror" value="{{ old('receipt_number') }}" maxlength="100" placeholder="Enter the number printed on your receipt">
 												@error('receipt_number')
@@ -440,9 +440,9 @@
 											</div>
 
 											<div class="clearance-upload-card mb-3">
-												<label class="clearance-upload-label" for="pesoClearanceReceipt">PESO Clearance Assurance Receipt <span class="text-danger">*</span></label>
-												<input id="pesoClearanceReceipt" type="file" name="peso_clearance_assurance_receipt" class="form-control @error('peso_clearance_assurance_receipt') is-invalid @enderror" accept=".pdf,.jpg,.jpeg,.png" required>
-												<div class="clearance-upload-help">Upload a clear copy of the assurance receipt in PDF, JPG, or PNG format.</div>
+												<label class="clearance-upload-label" for="pesoClearanceReceipt">PESO Clearance Assurance Receipt</label>
+												<input id="pesoClearanceReceipt" type="file" name="peso_clearance_assurance_receipt" class="form-control @error('peso_clearance_assurance_receipt') is-invalid @enderror" accept=".pdf,.jpg,.jpeg,.png">
+												<div class="clearance-upload-help">Upload the receipt or enter its OR number below. At least one is required.</div>
 												<label class="clearance-upload-label mt-3" for="receiptNumber">OR / Receipt Number</label>
 												<input id="receiptNumber" type="text" name="receipt_number" class="form-control @error('receipt_number') is-invalid @enderror" value="{{ old('receipt_number') }}" maxlength="100" placeholder="Enter the number printed on your receipt">
 												@error('receipt_number')

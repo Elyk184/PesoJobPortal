@@ -48,10 +48,29 @@
                                     <dt class="col-sm-4 text-muted fw-normal">Remarks</dt>
                                     <dd class="col-sm-8 mb-0"><?php echo e($clearance->remarks); ?></dd>
                                 <?php endif; ?>
-                                <?php if($clearance->receipt_number): ?>
-                                    <dt class="col-sm-4 text-muted fw-normal">OR / Receipt Number</dt>
-                                    <dd class="col-sm-8 mb-0"><?php echo e($clearance->receipt_number); ?></dd>
-                                <?php endif; ?>
+                                <dt class="col-sm-4 text-muted fw-normal">OR / Receipt Number</dt>
+                                <dd class="col-sm-8 mb-0">
+                                    <form method="POST" action="<?php echo e(route('admin.peso-clearances.receipt-number', $clearance)); ?>" class="d-flex gap-2">
+                                        <?php echo csrf_field(); ?>
+                                        <input type="text" name="receipt_number" class="form-control form-control-sm <?php $__errorArgs = ['receipt_number'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> is-invalid <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>" value="<?php echo e(old('receipt_number', $clearance->receipt_number)); ?>" maxlength="100" aria-label="OR / Receipt Number">
+                                        <button type="submit" class="btn btn-outline-primary btn-sm text-nowrap">Save OR No.</button>
+                                    </form>
+                                    <?php $__errorArgs = ['receipt_number'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?><div class="text-danger small mt-1"><?php echo e($message); ?></div><?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                                </dd>
                             </dl>
 
                             <div class="mt-4">

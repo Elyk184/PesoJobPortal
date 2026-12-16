@@ -342,7 +342,7 @@
 											</div>
 
 											<div class="clearance-upload-card mb-3">
-												<label class="clearance-upload-label" for="pesoClearanceReceiptRenewal">PESO Clearance Assurance Receipt <span class="text-danger">*</span></label>
+												<label class="clearance-upload-label" for="pesoClearanceReceiptRenewal">PESO Clearance Assurance Receipt</label>
 												<input id="pesoClearanceReceiptRenewal" type="file" name="peso_clearance_assurance_receipt" class="form-control <?php $__errorArgs = ['peso_clearance_assurance_receipt'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
@@ -350,8 +350,8 @@ if (isset($message)) { $__messageOriginal = $message; }
 $message = $__bag->first($__errorArgs[0]); ?> is-invalid <?php unset($message);
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
-unset($__errorArgs, $__bag); ?>" accept=".pdf,.jpg,.jpeg,.png" required>
-												<div class="clearance-upload-help">Upload a clear copy of the assurance receipt in PDF, JPG, or PNG format.</div>
+unset($__errorArgs, $__bag); ?>" accept=".pdf,.jpg,.jpeg,.png">
+												<div class="clearance-upload-help">Upload the receipt or enter its OR number below. At least one is required.</div>
 												<label class="clearance-upload-label mt-3" for="receiptNumberRenewal">OR / Receipt Number</label>
 												<input id="receiptNumberRenewal" type="text" name="receipt_number" class="form-control <?php $__errorArgs = ['receipt_number'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
@@ -494,7 +494,7 @@ unset($__errorArgs, $__bag); ?>
 											</div>
 
 											<div class="clearance-upload-card mb-3">
-												<label class="clearance-upload-label" for="pesoClearanceReceipt">PESO Clearance Assurance Receipt <span class="text-danger">*</span></label>
+												<label class="clearance-upload-label" for="pesoClearanceReceipt">PESO Clearance Assurance Receipt</label>
 												<input id="pesoClearanceReceipt" type="file" name="peso_clearance_assurance_receipt" class="form-control <?php $__errorArgs = ['peso_clearance_assurance_receipt'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
 if ($__bag->has($__errorArgs[0])) :
@@ -502,8 +502,8 @@ if (isset($message)) { $__messageOriginal = $message; }
 $message = $__bag->first($__errorArgs[0]); ?> is-invalid <?php unset($message);
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
-unset($__errorArgs, $__bag); ?>" accept=".pdf,.jpg,.jpeg,.png" required>
-												<div class="clearance-upload-help">Upload a clear copy of the assurance receipt in PDF, JPG, or PNG format.</div>
+unset($__errorArgs, $__bag); ?>" accept=".pdf,.jpg,.jpeg,.png">
+												<div class="clearance-upload-help">Upload the receipt or enter its OR number below. At least one is required.</div>
 												<label class="clearance-upload-label mt-3" for="receiptNumber">OR / Receipt Number</label>
 												<input id="receiptNumber" type="text" name="receipt_number" class="form-control <?php $__errorArgs = ['receipt_number'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');

@@ -258,6 +258,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::view('/report-builder', 'admin.report-builder')->name('report-builder');
     Route::get('/peso-clearances', [AdminController::class, 'pesoClearances'])->name('peso-clearances');
     Route::get('/peso-clearances/{clearance}', [AdminController::class, 'showPesoClearance'])->name('peso-clearances.show');
+    Route::post('/peso-clearances/{clearance}/receipt-number', [AdminController::class, 'updatePesoClearanceReceiptNumber'])->name('peso-clearances.receipt-number');
     Route::post('/peso-clearances/{clearance}/issue', [AdminController::class, 'issuePesoClearance'])->name('peso-clearances.issue');
     Route::post('/peso-clearances/{clearance}/decline', [AdminController::class, 'declinePesoClearance'])->name('peso-clearances.decline');
     Route::post('/peso-clearances/auto-generate', [AdminController::class, 'autoGenerateClearances'])->name('peso-clearances.auto-generate');

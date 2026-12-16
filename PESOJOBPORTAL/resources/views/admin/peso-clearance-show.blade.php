@@ -50,10 +50,15 @@
                                     <dt class="col-sm-4 text-muted fw-normal">Remarks</dt>
                                     <dd class="col-sm-8 mb-0">{{ $clearance->remarks }}</dd>
                                 @endif
-                                @if($clearance->receipt_number)
-                                    <dt class="col-sm-4 text-muted fw-normal">OR / Receipt Number</dt>
-                                    <dd class="col-sm-8 mb-0">{{ $clearance->receipt_number }}</dd>
-                                @endif
+                                <dt class="col-sm-4 text-muted fw-normal">OR / Receipt Number</dt>
+                                <dd class="col-sm-8 mb-0">
+                                    <form method="POST" action="{{ route('admin.peso-clearances.receipt-number', $clearance) }}" class="d-flex gap-2">
+                                        @csrf
+                                        <input type="text" name="receipt_number" class="form-control form-control-sm @error('receipt_number') is-invalid @enderror" value="{{ old('receipt_number', $clearance->receipt_number) }}" maxlength="100" aria-label="OR / Receipt Number">
+                                        <button type="submit" class="btn btn-outline-primary btn-sm text-nowrap">Save OR No.</button>
+                                    </form>
+                                    @error('receipt_number')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+                                </dd>
                             </dl>
 
                             <div class="mt-4">

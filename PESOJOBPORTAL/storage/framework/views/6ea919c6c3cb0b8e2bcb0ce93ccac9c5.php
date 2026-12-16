@@ -455,7 +455,9 @@
     <?php if($clearance->status === 'pending'): ?>
         <form id="clearance-issue-form" method="POST" action="<?php echo e(route('admin.peso-clearances.issue', $clearance)); ?>">
             <?php echo csrf_field(); ?>
+            <input type="hidden" id="applicant_name_input" name="applicant_name" value="<?php echo e(old('applicant_name', $applicantName)); ?>">
             <input type="hidden" id="company_name_input" name="company_name" value="<?php echo e(old('company_name', $clearance->company_name ?? '')); ?>">
+            <input type="hidden" id="receipt_number_input" name="receipt_number" value="<?php echo e(old('receipt_number', $clearance->receipt_number ?? '')); ?>">
             <textarea id="residence_address_input" name="residence_address" hidden><?php echo e(old('residence_address', $residenceAddress)); ?></textarea>
             <div class="document-actions">
                 <button class="print-button" type="button" onclick="window.print()">🖨️ Print</button>
@@ -486,14 +488,28 @@
 
             <div class="info-section">
                 <div>
-                    <div class="info-value"><?php echo e(strtoupper($clearance->user?->name ?? 'APPLICANT NAME')); ?></div>
+                    <div class="info-value">
+                        <?php if($clearance->status === 'pending'): ?>
+                            <span id="applicant-name-inline" class="clearance-inline-editor" contenteditable="true" role="textbox" aria-label="Applicant name"><?php echo e($applicantName); ?></span>
+                        <?php else: ?>
+                            <?php echo e(strtoupper($applicantName)); ?>
+
+                        <?php endif; ?>
+                    </div>
                     <div class="info-label">Name</div>
                 </div>
             </div>
 
             <div class="info-section">
                 <div style="width: 100%; margin-top: 0.2rem;">
-                    <div id="residence-address-preview" class="capitalize-words" style="font-size: 24px; font-weight: 600; text-decoration: underline;"><?php echo e($autoResidenceAddress ?? 'Manolo Fortich, Bukidnon'); ?></div>
+                    <div id="residence-address-preview" class="capitalize-words" style="font-size: 24px; font-weight: 600; text-decoration: underline;">
+                        <?php if($clearance->status === 'pending'): ?>
+                            <span id="residence-address-header-inline" class="clearance-inline-editor" contenteditable="true" role="textbox" aria-label="Residence address"><?php echo e(old('residence_address', $residenceAddress)); ?></span>
+                        <?php else: ?>
+                            <?php echo e($residenceAddress ?: $autoResidenceAddress); ?>
+
+                        <?php endif; ?>
+                    </div>
                 </div>
             </div>
 
@@ -535,11 +551,14 @@
                     <div style="font-size: 10px; margin-top: 0.2rem;">PESO MANAGER</div>
                 </div>
                 <div style="text-align: right;">
-                    <?php $orNumber = sprintf('%07d', $clearance->id * 12345 % 9999999); ?>
-                    <div class="or-number">OR NO.: <?php echo e($orNumber); ?></div>
+                    <?php
+                        $generatedOrNumber = sprintf('%07d', $clearance->id * 12345 % 9999999);
+                        $orNumber = old('receipt_number', $clearance->receipt_number ?: $generatedOrNumber);
+                    ?>
+                    <div class="or-number">OR NO.: <?php if($clearance->status === 'pending'): ?><span id="receipt-number-inline" class="clearance-inline-editor" contenteditable="true" role="textbox" aria-label="OR number"><?php echo e($orNumber); ?></span><?php else: ?><?php echo e($orNumber); ?><?php endif; ?></div>
                     <div class="or-number">DATE ISSUED: <?php echo e(now()->format('m/d/Y')); ?></div>
                     <div style="margin-top: 0.5rem; text-align: right;">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=<?php echo e(urlencode('OR:' . $orNumber . ' - ' . $clearance->clearance_number)); ?>" alt="QR Code" style="width: 80px; height: 80px; border: 1px solid #000;">
+                        <img id="receipt-number-qr" data-clearance-number="<?php echo e($clearance->clearance_number); ?>" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=<?php echo e(urlencode('OR:' . $orNumber . ' - ' . $clearance->clearance_number)); ?>" alt="QR Code" style="width: 80px; height: 80px; border: 1px solid #000;">
                     </div>
                 </div>
             </div>
@@ -572,8 +591,14 @@
     (function () {
         const residenceInput = document.getElementById('residence_address_input');
         const body = document.getElementById('residence-address-body');
+        const applicantNameInput = document.getElementById('applicant_name_input');
         const companyInput = document.getElementById('company_name_input');
+        const applicantNameInline = document.getElementById('applicant-name-inline');
+        const receiptNumberInput = document.getElementById('receipt_number_input');
         const companyInline = document.getElementById('company_name_inline');
+        const receiptNumberInline = document.getElementById('receipt-number-inline');
+        const residenceHeaderInline = document.getElementById('residence-address-header-inline');
+        const receiptNumberQr = document.getElementById('receipt-number-qr');
         const residenceInline = document.getElementById('residence-address-inline');
 
         if (!body) {
@@ -626,14 +651,46 @@
             companyInline.textContent = v;
         };
 
+        syncEditableField(applicantNameInline, applicantNameInput);
+
+        const residenceEditables = [residenceHeaderInline, residenceInline].filter(Boolean);
+        const syncResidenceField = (editable) => {
+            const update = () => {
+                const value = editable.textContent.replace(/\u00a0/g, ' ').trim();
+                if (residenceInput) {
+                    residenceInput.value = value;
+                }
+                residenceEditables.forEach((field) => {
+                    if (field !== editable && field.textContent.trim() !== value) {
+                        field.textContent = value;
+                    }
+                });
+                if (!value) {
+                    editable.innerHTML = '';
+                }
+            };
+
+            editable.addEventListener('input', update);
+            editable.addEventListener('blur', update);
+            update();
+        };
+
+        residenceEditables.forEach(syncResidenceField);
+
         if (residenceInput) {
             residenceInput.addEventListener('input', updateResidencePreview);
         }
         if (companyInput) {
             companyInput.addEventListener('input', updateOrgPreview);
         }
-        syncEditableField(residenceInline, residenceInput);
         syncEditableField(companyInline, companyInput, (value) => value.toUpperCase());
+        syncEditableField(receiptNumberInline, receiptNumberInput);
+        if (receiptNumberInput && receiptNumberQr) {
+            receiptNumberInput.addEventListener('input', () => {
+                const qrData = `OR:${receiptNumberInput.value.trim()} - ${receiptNumberQr.dataset.clearanceNumber}`;
+                receiptNumberQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(qrData)}`;
+            });
+        }
         updateResidencePreview();
         updateOrgPreview();
     })();
@@ -643,9 +700,12 @@
         const saveButton = document.getElementById('save-clearance-button');
         const savedMessage = document.getElementById('saved-message');
         const form = document.getElementById('clearance-issue-form');
+        const applicantNameInline = document.getElementById('applicant-name-inline');
+        const residenceHeaderInline = document.getElementById('residence-address-header-inline');
         const companyInline = document.getElementById('company_name_inline');
+        const receiptNumberInline = document.getElementById('receipt-number-inline');
         const residenceInline = document.getElementById('residence-address-inline');
-        const editableFields = [companyInline, residenceInline].filter(Boolean);
+        const editableFields = [applicantNameInline, residenceHeaderInline, companyInline, residenceInline, receiptNumberInline].filter(Boolean);
         let isEditing = false;
 
         if (!editButton) return;
@@ -667,7 +727,7 @@
             setEditingState(!isEditing);
 
             if (!isEditing) {
-                const target = companyInline || residenceInline;
+                const target = applicantNameInline || residenceHeaderInline || companyInline || residenceInline || receiptNumberInline;
                 if (!target) return;
 
                 target.scrollIntoView({ behavior: 'smooth', block: 'center' });

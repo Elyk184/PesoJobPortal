@@ -631,18 +631,13 @@
                     <article class="about-item">
                         <h3>Our Mission</h3>
                         <p>
-                            To promote economic growth and sustainable development in Manolo Fortich through the
-                            implementation of the PESO program, providing employment opportunities and skills
-                            development for the community.
-                        </p>
+                            We shall create a sustainable and liveable community that will promote economic stability and ensure the general well-being of the Manoleños.
                     </article>
 
                     <article class="about-item">
                         <h3>Our Vision</h3>
                         <p>
-                            To become the lead municipality in the Philippines by creating a robust local economy that
-                            provides decent jobs, promotes entrepreneurship, and enhances the quality of life of the
-                            residents of Manolo Fortich.
+                            A progressive municipality inhabited by happy, peace-loving, and responsible citizenry.
                         </p>
                     </article>
                 </div>
@@ -670,7 +665,7 @@
                                 </li>
                                 <li class="news-card-feature">
                                     <span class="news-card-feature-dot events">✓</span>
-                                    <span>Job fairs and seminars</span>
+                                    <span>Job fairs and Seminars</span>
                                 </li>
                             </ul>
                         </div>

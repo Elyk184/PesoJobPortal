@@ -771,8 +771,8 @@ class JobseekerController extends Controller
 
         $request->validate([
             'remarks' => ['nullable', 'string', 'max:500'],
-            'receipt_number' => ['nullable', 'string', 'max:100'],
-            'peso_clearance_assurance_receipt' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+            'receipt_number' => ['nullable', 'required_without:peso_clearance_assurance_receipt', 'string', 'max:100'],
+            'peso_clearance_assurance_receipt' => ['nullable', 'required_without:receipt_number', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
             'barangay_clearance' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
             'is_first_time_jobseeker' => ['nullable', 'boolean'],
             'first_time_jobseeker_document' => ['required_if:is_first_time_jobseeker,1', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
@@ -791,8 +791,7 @@ class JobseekerController extends Controller
             ->where('user_id', $user->id)
             ->count();
 
-        $pesoClearanceReceiptPath = $request->file('peso_clearance_assurance_receipt')
-            ->store('peso-clearance/assurance-receipts', 'public');
+        $pesoClearanceReceiptPath = $request->file('peso_clearance_assurance_receipt')?->store('peso-clearance/assurance-receipts', 'public');
         $barangayClearancePath = $request->file('barangay_clearance')
             ->store('peso-clearance/barangay-clearances', 'public');
         $firstTimeJobseekerDocPath = $request->hasFile('first_time_jobseeker_document')

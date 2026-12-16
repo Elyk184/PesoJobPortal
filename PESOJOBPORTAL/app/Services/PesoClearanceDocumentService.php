@@ -35,7 +35,7 @@ class PesoClearanceDocumentService
             Storage::disk('local')->makeDirectory('peso-clearances', 0755, true);
 
             $pdf = app('dompdf.wrapper')->loadView('documents.peso-clearance-certificate', [
-                'name' => $clearance->user?->name ?? 'APPLICANT NAME',
+                'name' => $clearance->applicant_name ?? $clearance->user?->name ?? 'APPLICANT NAME',
                 'clearance_number' => $clearance->clearance_number ?? 'DRAFT',
                 'issue_date' => $clearance->issue_date?->format('m/d/Y') ?? now()->format('m/d/Y'),
                 'expiry_date' => $clearance->expiry_date?->format('m/d/Y') ?? now()->addYear()->format('m/d/Y'),

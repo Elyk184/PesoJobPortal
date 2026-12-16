@@ -14,6 +14,7 @@ class IssuedClearance extends Model
     protected $fillable = [
         'peso_clearance_id',
         'user_id',
+        'applicant_name',
         'clearance_number',
         'company_name',
         'residence_address',
