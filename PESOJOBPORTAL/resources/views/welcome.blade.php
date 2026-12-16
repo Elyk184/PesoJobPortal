@@ -631,10 +631,7 @@
                     <article class="about-item">
                         <h3>Our Mission</h3>
                         <p>
-                            To promote economic growth and sustainable development in Manolo Fortich through the
-                            implementation of the PESO program, providing employment opportunities and skills
-                            development for the community.
-                        </p>
+                            We shall create a sustainable and liveable community that will promote economic stability and ensure the general well-being of the Manoleños.
                     </article>
 
                     <article class="about-item">
