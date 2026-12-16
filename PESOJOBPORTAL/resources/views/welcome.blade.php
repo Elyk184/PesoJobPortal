@@ -665,7 +665,7 @@
                                 </li>
                                 <li class="news-card-feature">
                                     <span class="news-card-feature-dot events">✓</span>
-                                    <span>Job fairs and seminars</span>
+                                    <span>Job fairs and Seminars</span>
                                 </li>
                             </ul>
                         </div>
