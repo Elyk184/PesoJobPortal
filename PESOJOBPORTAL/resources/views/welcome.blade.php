@@ -640,9 +640,7 @@
                     <article class="about-item">
                         <h3>Our Vision</h3>
                         <p>
-                            To become the lead municipality in the Philippines by creating a robust local economy that
-                            provides decent jobs, promotes entrepreneurship, and enhances the quality of life of the
-                            residents of Manolo Fortich.
+                            A progressive municipality inhabited by happy, peace-loving, and responsible citizenry.
                         </p>
                     </article>
                 </div>
